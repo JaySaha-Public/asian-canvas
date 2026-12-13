@@ -39,16 +39,16 @@
         /* 🧇 FIXED WAFFLE MENU BUTTON */
         #menu-toggle { display: none; }
         .waffle-button {
-            position: fixed; /* Fixed so it follows user on scroll */
+            position: fixed;
             top: 25px;
             left: 25px;
             cursor: pointer;
-            z-index: 1001; /* Keeps it above side menu */
+            z-index: 1001;
             display: grid;
             grid-template-columns: repeat(3, 6px);
             gap: 4px;
             padding: 10px;
-            background: rgba(74, 14, 23, 0.85); /* Slightly darker so it's visible on light background while scrolling */
+            background: rgba(74, 14, 23, 0.85);
             border-radius: 6px;
             box-shadow: 0 2px 8px rgba(0,0,0,0.2);
             transition: background 0.3s;
@@ -157,6 +157,26 @@
             border-bottom: 3px solid #4A0E17;
         }
 
+        /* Poetry card top accent bar when no image is present */
+        .poetry-card-banner {
+            height: 8px;
+            background: linear-gradient(90deg, #4A0E17, #d4af37);
+        }
+
+        .medium-badge {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            padding: 3px 8px;
+            border-radius: 4px;
+            background-color: #f3ece0;
+            color: #4A0E17;
+            border: 1px solid #d4af37;
+            margin-bottom: 10px;
+        }
+
         .art-info { padding: 25px; }
         .art-title { font-size: 1.3rem; margin: 0 0 5px 0; color: #1a1a1a; font-weight: 700; }
         .artist-name { font-size: 0.95rem; color: #777; font-style: italic; margin: 0 0 15px 0; }
@@ -201,6 +221,7 @@
             color: #1a1a1a;
         }
         .form-group input[type="text"],
+        .form-group select,
         .form-group textarea,
         .form-group input[type="file"] {
             width: 100%;
@@ -211,8 +232,10 @@
             box-sizing: border-box;
             background-color: #fafafa;
             transition: border-color 0.3s;
+            font-family: inherit;
         }
         .form-group input[type="text"]:focus,
+        .form-group select:focus,
         .form-group textarea:focus {
             border-color: #4A0E17;
             outline: none;
@@ -255,32 +278,33 @@
 
     <header>
         <h1>Asian Canvas</h1>
-        <p>Celebrating Asian Cultural Heritage Through Art</p>
+        <p>Celebrating Asian Cultural Heritage Through Art & Poetry</p>
     </header>
 
     <nav id="nav-menu">
         <a href="index.html">Home</a>
         <a href="#gallery">Digital Gallery</a>
-        <a href="#submit">Submit Art</a>
+        <a href="#submit">Submit Art or Poetry</a>
     </nav>
 
     <main class="container">
         
         <section class="welcome-box">
             <h2>Welcome to the Digital Gallery</h2>
-            <p>This platform is dedicated to blending UI/UX design with traditional Asian art history. Explore student masterpieces and historical context submissions below!</p>
+            <p>This platform is dedicated to blending UI/UX design with traditional Asian art history and literature. Explore student masterpieces, poetry, and historical context submissions below!</p>
         </section>
 
         <section id="gallery" class="gallery-section">
             <h2>The Digital Gallery</h2>
             
             <h3 class="gallery-subtitle">Student Examples</h3>
-            <p style="font-size: 0.95rem; color: #555; margin-bottom: 20px;">Use this standard formatting blueprint provided by our judge panel as guidance for structuring your title, composition, and historical context claims.</p>
+            <p style="font-size: 0.95rem; color: #555; margin-bottom: 20px;">Use this standard formatting blueprint provided by our judge panel as guidance for structuring your title, composition or poem, and historical context claims.</p>
             
             <div class="gallery-grid">
                 <div class="art-card">
                     <img src="./image.png" alt="Unyielding Fabric by Jay Saha">
                     <div class="art-info">
+                        <span class="medium-badge">Visual Art</span>
                         <h3 class="art-title">Unyielding Fabric</h3>
                         <p class="artist-name">By: Jay Saha</p>
                         
@@ -298,7 +322,7 @@ Ultimately, this portrait centers on preserving humanity when confronted with bi
                 </div>
             </div>
 
-            <h3 class="gallery-subtitle">Artwork Submissions Gallery</h3>
+            <h3 class="gallery-subtitle">Art & Poetry Submissions Gallery</h3>
             
             <div id="dynamicGalleryContainer">
                 <div class="empty-gallery-message">
@@ -309,11 +333,19 @@ Ultimately, this portrait centers on preserving humanity when confronted with bi
         </section>
 
         <section id="submit" class="form-box">
-            <h2>Submit Your Artwork</h2>
+            <h2>Submit Your Art or Poetry</h2>
             
             <form id="artSubmissionForm">
                 <div class="form-group">
-                    <label id="artistNameLabel" for="artistName">Artist Full Name</label>
+                    <label for="submissionCategory">Submission Category</label>
+                    <select id="submissionCategory" name="submissionCategory">
+                        <option value="art">Visual Artwork (Image or GIF)</option>
+                        <option value="poetry">Poetry (No Image Upload Required)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label id="artistNameLabel" for="artistName">Artist / Poet Full Name</label>
                     <input type="text" id="artistName" name="artistName" placeholder="Enter your full name" required>
                 </div>
 
@@ -323,21 +355,21 @@ Ultimately, this portrait centers on preserving humanity when confronted with bi
                 </div>
 
                 <div class="form-group">
-                    <label for="artTitle">Artwork Title</label>
+                    <label id="artTitleLabel" for="artTitle">Artwork or Poem Title</label>
                     <input type="text" id="artTitle" name="artTitle" placeholder="e.g., Silk Road Whispers" required>
                 </div>
 
-                <div class="form-group">
+                <div class="form-group" id="fileUploadGroup">
                     <label for="artFile">Upload Your Image or GIF File (Max 10MB)</label>
                     <input type="file" id="artFile" name="artFile" accept="image/*" required>
                 </div>
 
                 <div class="form-group">
-                    <label for="historyEssay">Historical Background Essay (150 - 300 words)</label>
-                    <textarea id="historyEssay" name="historyEssay" rows="6" placeholder="Explain the cultural symbolism, regional roots, or historical era that inspired your artwork..." required></textarea>
+                    <label id="essayLabel" for="historyEssay">Historical Background Essay (150 - 300 words)</label>
+                    <textarea id="historyEssay" name="historyEssay" rows="7" placeholder="Explain the cultural symbolism, regional roots, or historical era that inspired your artwork..." required></textarea>
                 </div>
 
-                <button type="submit" id="submitBtn" class="submit-btn">Submit Entry</button>
+                <button type="submit" id="submitBtn" class="submit-btn">Submit Art or Poetry Entry</button>
             </form>
         </section>
 
@@ -355,6 +387,11 @@ Ultimately, this portrait centers on preserving humanity when confronted with bi
 
             const menuCheckbox = document.getElementById('menu-toggle');
             const navLinks = document.querySelectorAll('nav a');
+            const submissionCategory = document.getElementById('submissionCategory');
+            const fileUploadGroup = document.getElementById('fileUploadGroup');
+            const artFileInput = document.getElementById('artFile');
+            const essayLabel = document.getElementById('essayLabel');
+            const historyEssayInput = document.getElementById('historyEssay');
             const anonymousToggle = document.getElementById('anonymousToggle');
             const artistNameInput = document.getElementById('artistName');
             const submissionForm = document.getElementById('artSubmissionForm');
@@ -367,6 +404,24 @@ Ultimately, this portrait centers on preserving humanity when confronted with bi
                     if (menuCheckbox) menuCheckbox.checked = false;
                 });
             });
+
+            // 🎭 TOGGLE BETWEEN ARTWORK & POETRY SUBMISSION
+            if (submissionCategory) {
+                submissionCategory.addEventListener('change', function() {
+                    if (this.value === 'poetry') {
+                        fileUploadGroup.style.display = 'none';
+                        artFileInput.required = false;
+                        artFileInput.value = '';
+                        essayLabel.textContent = 'Your Poem & Historical Context Reflection';
+                        historyEssayInput.placeholder = 'Write your poem here, followed by a brief historical reflection on the cultural heritage or era that inspired it...';
+                    } else {
+                        fileUploadGroup.style.display = 'block';
+                        artFileInput.required = true;
+                        essayLabel.textContent = 'Historical Background Essay (150 - 300 words)';
+                        historyEssayInput.placeholder = 'Explain the cultural symbolism, regional roots, or historical era that inspired your artwork...';
+                    }
+                });
+            }
 
             // 1. Anonymous Toggle
             if (anonymousToggle && artistNameInput) {
@@ -398,7 +453,7 @@ Ultimately, this portrait centers on preserving humanity when confronted with bi
                         const studentExamples = submissions.filter(item => item.type === 'example');
                         const regularSubmissions = submissions.filter(item => item.type !== 'example');
 
-                        // Render Additional Student Examples (APPENDS to the existing Jay Saha card)
+                        // Render Additional Student Examples
                         const exampleGrid = document.querySelector('.gallery-grid');
                         if (studentExamples.length > 0 && exampleGrid) {
                             studentExamples.forEach(art => {
@@ -423,16 +478,24 @@ Ultimately, this portrait centers on preserving humanity when confronted with bi
                 }
             }
 
-            // Helper function to build art card HTML
+            // Helper function to build art OR poetry card HTML
             function createArtCardHTML(art, displayName) {
+                const hasImage = art.image_url && art.image_url.trim() !== '';
+                const topMediaHTML = hasImage 
+                    ? `<img src="${art.image_url}" alt="${art.title} by ${displayName}">`
+                    : `<div class="poetry-card-banner"></div>`;
+                const badgeText = hasImage ? 'Visual Art' : 'Poetry';
+                const sectionHeading = hasImage ? 'Historical Context & Reflection' : 'Poem & Historical Reflection';
+
                 return `
                     <div class="art-card">
-                        <img src="${art.image_url}" alt="${art.title} by ${displayName}">
+                        ${topMediaHTML}
                         <div class="art-info">
+                            <span class="medium-badge">${badgeText}</span>
                             <h3 class="art-title">${art.title}</h3>
                             <p class="artist-name">By: ${displayName}</p>
                             <div class="essay-container">
-                                <div class="essay-heading">Historical Context & Reflection</div>
+                                <div class="essay-heading">${sectionHeading}</div>
                                 <p class="historical-essay">${art.essay}</p>
                             </div>
                         </div>
@@ -440,31 +503,41 @@ Ultimately, this portrait centers on preserving humanity when confronted with bi
                 `;
             }
 
-            // 📤 3. SUBMIT FORM
+            // 📤 3. SUBMIT FORM (HANDLES BOTH ART WITH IMAGE & POETRY WITHOUT IMAGE)
             if (submissionForm) {
                 submissionForm.addEventListener('submit', async function(e) {
                     e.preventDefault();
 
-                    const fileInput = document.getElementById('artFile');
-                    const file = fileInput ? fileInput.files[0] : null;
-                    if (!file) return alert("Please select an image file to upload.");
+                    const isPoetry = submissionCategory && submissionCategory.value === 'poetry';
+                    const file = artFileInput ? artFileInput.files[0] : null;
+
+                    if (!isPoetry && !file) {
+                        return alert("Please select an image file to upload for an artwork submission.");
+                    }
 
                     submitBtn.disabled = true;
-                    submitBtn.textContent = "Uploading Image...";
+                    submitBtn.textContent = isPoetry ? "Submitting Poetry..." : "Uploading Image...";
 
                     try {
-                        const formData = new FormData();
-                        formData.append('file', file);
-                        formData.append('upload_preset', CLOUDINARY_PRESET);
+                        let uploadedImageUrl = null;
 
-                        const cloudRes = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`, {
-                            method: 'POST',
-                            body: formData
-                        });
+                        // Only upload to Cloudinary if it's an artwork with a file
+                        if (!isPoetry && file) {
+                            const formData = new FormData();
+                            formData.append('file', file);
+                            formData.append('upload_preset', CLOUDINARY_PRESET);
 
-                        const cloudData = await cloudRes.json();
-                        if (!cloudRes.ok) throw new Error(cloudData.error?.message || "Cloudinary upload failed");
+                            const cloudRes = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`, {
+                                method: 'POST',
+                                body: formData
+                            });
 
+                            const cloudData = await cloudRes.json();
+                            if (!cloudRes.ok) throw new Error(cloudData.error?.message || "Cloudinary upload failed");
+                            uploadedImageUrl = cloudData.secure_url;
+                        }
+
+                        // Supabase Insert
                         submitBtn.textContent = "Saving Submission...";
 
                         const { data, error: dbError } = await supabaseClient
@@ -473,7 +546,7 @@ Ultimately, this portrait centers on preserving humanity when confronted with bi
                                 artist_name: artistNameInput.value,
                                 is_anonymous: anonymousToggle.checked,
                                 title: document.getElementById('artTitle').value,
-                                image_url: cloudData.secure_url,
+                                image_url: uploadedImageUrl,
                                 essay: document.getElementById('historyEssay').value,
                                 approved: false,
                                 type: 'submission'
@@ -481,8 +554,14 @@ Ultimately, this portrait centers on preserving humanity when confronted with bi
 
                         if (dbError) throw dbError;
 
-                        alert("🎉 Submission successful! Your artwork has been sent for review.");
+                        alert("🎉 Submission successful! Your art or poetry entry has been sent for review.");
                         submissionForm.reset();
+                        
+                        // Reset UI back to default Artwork view
+                        fileUploadGroup.style.display = 'block';
+                        artFileInput.required = true;
+                        essayLabel.textContent = 'Historical Background Essay (150 - 300 words)';
+                        historyEssayInput.placeholder = 'Explain the cultural symbolism, regional roots, or historical era that inspired your artwork...';
                         artistNameInput.readOnly = false;
                         artistNameInput.style.backgroundColor = "#fafafa";
 
@@ -491,7 +570,7 @@ Ultimately, this portrait centers on preserving humanity when confronted with bi
                         alert("An error occurred during submission: " + err.message);
                     } finally {
                         submitBtn.disabled = false;
-                        submitBtn.textContent = "Submit Entry";
+                        submitBtn.textContent = "Submit Art or Poetry Entry";
                     }
                 });
             }
