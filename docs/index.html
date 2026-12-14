@@ -442,11 +442,10 @@ Ultimately, this portrait centers on preserving humanity when confronted with bi
             async function fetchApprovedGallery() {
                 try {
                     const { data: submissions, error } = await supabaseClient
-                        .from('submissions')
-                        .select('*')
-                        .eq('approved', true)
-                        .order('created_at', { ascending: false });
-
+    .from('submissions')
+    .select('*')
+    .eq('approved', true)
+    .order('id', { ascending: false });
                     if (error) throw error;
 
                     if (submissions && submissions.length > 0) {
